@@ -10,7 +10,7 @@ import { Button, C, Card, H1, H2, P, Screen, TONES } from '../ui';
 const ROUTE_LABEL: Record<string, { label: string; tone: string }> = {
   urgent_care: { label: 'Seek care promptly', tone: 'urgent' },
   dermatologist: { label: 'See a dermatologist', tone: 'caution' },
-  iconic_clinic: { label: 'ICONIC consultation', tone: 'info' },
+  iconic_clinic: { label: 'Jale Facial and Skin Care consultation', tone: 'info' },
   self_care: { label: 'At-home routine', tone: 'ok' },
 };
 
@@ -25,7 +25,7 @@ export function Home({ navigation }: Props<'Home'>) {
       <Button testID="new-assessment" title={done.length ? 'New check-in' : 'Start my first check'} onPress={() => { resetAssessment(); navigation.navigate('Concerns'); }} />
       <Button title="Settings and privacy" kind="secondary" onPress={() => navigation.navigate('Settings')} />
     </>}>
-      <H1>DermaLens</H1>
+      <H1>Jale Facial and Skin Care</H1>
       {done.length ? (
         <P muted>Check again 6 to 8 weeks after starting a routine to compare.</P>
       ) : (
@@ -70,7 +70,7 @@ export function Settings({ navigation }: Props<'Settings'>) {
     if (Platform.OS === 'web') {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-      a.download = 'dermalens-my-data.json';
+      a.download = 'jale-my-data.json';
       a.click();
     }
     setMsg(`Exported ${json.length.toLocaleString()} characters of your data.`);
@@ -100,7 +100,7 @@ export function Settings({ navigation }: Props<'Settings'>) {
         async () => { await Me.deleteAccount(); await logout(); })} />
       <H2>Help</H2>
       <Card>
-        <P>DermaLens is an information and pre-screening tool from ICONIC Aesthetic Clinic. It does not diagnose or treat any disease.</P>
+        <P>Jale Facial and Skin Care is an information and pre-screening tool from Jale Facial and Skin Care. It does not diagnose or treat any disease.</P>
         <P style={{ marginBottom: 0 }}>For a changing mole, a sore that does not heal, pain, bleeding, rapid spreading or fever, see a board-certified dermatologist.</P>
       </Card>
     </Screen>

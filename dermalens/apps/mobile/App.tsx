@@ -68,13 +68,13 @@ export default function App() {
           <Stack.Screen name="Referral" component={Referral} />
           <Stack.Screen name="Summary" component={Summary} />
           <Stack.Screen name="Settings" component={Settings} />
-          <Stack.Screen name="StaffInbox" component={StaffInbox} options={{ title: 'ICONIC clinic' }} />
+          <Stack.Screen name="StaffInbox" component={StaffInbox} options={{ title: 'Jale Facial and Skin Care clinic' }} />
           <Stack.Screen name="StaffCase" component={StaffCase} />
           <Stack.Screen name="DermQueue" component={DermQueue} options={{ title: 'Dermatologist' }} />
           <Stack.Screen name="DermCase" component={DermCase} />
           <Stack.Screen name="DermRules" component={DermRules} />
           <Stack.Screen name="DermStats" component={DermStats} />
-          <Stack.Screen name="AdminHome" component={AdminHome} options={{ title: 'DermaLens admin' }} />
+          <Stack.Screen name="AdminHome" component={AdminHome} options={{ title: 'Jale Facial and Skin Care admin' }} />
           <Stack.Screen name="AdminUsers" component={AdminUsers} />
           <Stack.Screen name="AdminCatalog" component={AdminCatalog} />
           <Stack.Screen name="AdminRules" component={AdminRules} />

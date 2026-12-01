@@ -114,11 +114,11 @@ def _process(db: Session, session_id: uuid.UUID) -> None:
                                               product_id=i.product.id, frequency=i.frequency, why=i.why,
                                               patch_test=i.patch_test) for i in routine.items]
         except NoSafeProduct as e:
-            rec.status, rec.notes = "no_safe_product", [f"No safe product for the {e.slot} step. Ask ICONIC staff."]
+            rec.status, rec.notes = "no_safe_product", [f"No safe product for the {e.slot} step. Ask Jale Facial and Skin Care staff."]
             rec.input_hash = "0" * 64
         except UnsafeRoutine as e:
             log.error("final safety check aborted routine for %s: %s", s.id, e)
-            rec.status, rec.notes = "aborted", ["A routine could not be generated safely. Ask ICONIC staff."]
+            rec.status, rec.notes = "aborted", ["A routine could not be generated safely. Ask Jale Facial and Skin Care staff."]
             rec.input_hash = "0" * 64
         db.add(rec)
 

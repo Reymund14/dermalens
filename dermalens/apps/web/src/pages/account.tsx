@@ -12,7 +12,7 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
       <div style={{ width: '100%', maxWidth: 440 }}>
         <div className="row" style={{ justifyContent: 'center', marginBottom: 18, gap: 10 }}>
           <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2F5D8A" /><circle cx="16" cy="16" r="7" fill="none" stroke="#fff" strokeWidth="3" /><path d="M16 9a7 7 0 0 0 0 14z" fill="#fff" /></svg>
-          <span style={{ fontSize: 22, fontWeight: 700 }}>DermaLens</span>
+          <span style={{ fontSize: 22, fontWeight: 700 }}>Jale Facial and Skin Care</span>
         </div>
         <div className="card" style={{ padding: 28, maxWidth: 'none' }}>
           <h1 style={{ marginBottom: 6 }}>{title}</h1>
@@ -153,7 +153,7 @@ export function AccountPage({ me, onChanged }: { me: Me; onChanged: () => void }
           <h2>Signed in as</h2>
           <div className="kv">{me.display_name ? <><div>Name</div><div>{me.display_name}</div></> : null}<div>Email</div><div>{me.email}</div><div>Role</div><div>{ROLE_LABEL[me.role]}</div>
             <div>Email confirmed</div><div>{me.email_verified ? 'Yes' : 'Not yet'}</div></div>
-          <p className="muted small" style={{ marginBottom: 0 }}>To change your name or email, ask a DermaLens admin{me.role === 'patient' ? ' or contact ICONIC' : ''}.</p>
+          <p className="muted small" style={{ marginBottom: 0 }}>To change your name or email, ask a Jale Facial and Skin Care admin{me.role === 'patient' ? ' or contact Jale Facial and Skin Care' : ''}.</p>
         </div>
         <form className="card" onSubmit={submit}>
           <h2>Change password</h2>
@@ -181,14 +181,14 @@ export function NotFound({ home }: { home: string }) {
 export class ErrorBoundary extends React.Component<{ children: React.ReactNode; resetKey: string }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) { return { error }; }
-  componentDidCatch(error: Error) { console.error('DermaLens page error', error); }
+  componentDidCatch(error: Error) { console.error('Jale Facial and Skin Care page error', error); }
   componentDidUpdate(prev: { resetKey: string }) { if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null }); }
   render() {
     if (!this.state.error) return this.props.children;
     return (
       <div className="card" style={{ maxWidth: 560 }} role="alert">
         <h1>Something went wrong on this page</h1>
-        <p className="muted">Your data is safe. Reload the page, or go back and try again. If it keeps happening, tell your DermaLens admin what you were doing.</p>
+        <p className="muted">Your data is safe. Reload the page, or go back and try again. If it keeps happening, tell your Jale Facial and Skin Care admin what you were doing.</p>
         <div className="row"><button className="btn" onClick={() => window.location.reload()}>Reload</button><button className="btn secondary" onClick={() => history.back()}>Go back</button></div>
       </div>
     );

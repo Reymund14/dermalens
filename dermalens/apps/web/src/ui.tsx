@@ -6,11 +6,11 @@ export const ROLE_LABEL: Record<string, string> = {
 export const ROUTE_META: Record<string, { label: string; tone: string; color: string }> = {
   urgent_care: { label: 'Urgent care', tone: 'danger', color: '#a12a2a' },
   dermatologist: { label: 'Dermatologist', tone: 'caution', color: '#c08a1a' },
-  iconic_clinic: { label: 'ICONIC consult', tone: '', color: '#2f5d8a' },
+  iconic_clinic: { label: 'Jale Facial and Skin Care consult', tone: '', color: '#2f5d8a' },
   self_care: { label: 'Self-care', tone: 'ok', color: '#2e7d4f' },
 };
 
-export const BOUNDARY = 'DermaLens gives general skincare information and a visual pre-screening. It does not diagnose, treat or rule out any disease. For a changing mole, a sore that does not heal, pain, bleeding, rapid spreading or fever, see a board-certified dermatologist.';
+export const BOUNDARY = 'Jale Facial and Skin Care gives general skincare information and a visual pre-screening. It does not diagnose, treat or rule out any disease. For a changing mole, a sore that does not heal, pain, bleeding, rapid spreading or fever, see a board-certified dermatologist.';
 
 export const human = (s: string) => s.replace(/_/g, ' ');
 export const when = (iso: string) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });

@@ -20,7 +20,7 @@ export function Dashboard() {
   const totalRoutes = Object.values(d.routes).reduce((a, b) => a + b, 0) || 1;
   return (
     <>
-      <Head title="Dashboard" sub="DermaLens at a glance." />
+      <Head title="Dashboard" sub="Jale Facial and Skin Care at a glance." />
       <div className="grid stats">
         <div className="card stat"><div className="n">{d.users.patient}</div><div className="l">Patients</div></div>
         <div className="card stat"><div className="n">{d.sessions}</div><div className="l">Checks run</div></div>
@@ -249,7 +249,7 @@ export function Catalog() {
           <div style={{ marginBottom: 10 }}><span className="muted small">Suitable for: </span>
             {SKIN.map((s) => <label key={s} className="check"><input type="checkbox" checked={np.skin.includes(s)} onChange={(e) => setNp({ ...np, skin: e.target.checked ? [...np.skin, s] : np.skin.filter((x) => x !== s) })} /> {s}</label>)}
           </div>
-          <label className="check"><input type="checkbox" checked={np.iconic} onChange={(e) => setNp({ ...np, iconic: e.target.checked })} /> Stocked by ICONIC</label>
+          <label className="check"><input type="checkbox" checked={np.iconic} onChange={(e) => setNp({ ...np, iconic: e.target.checked })} /> Stocked by Jale Facial and Skin Care</label>
           {modal.msg?.kind === 'error' ? <div style={{ marginTop: 10 }}><Notice kind="error">{modal.msg.text}</Notice></div> : null}
         </Modal>
       ) : null}
@@ -382,7 +382,7 @@ export function Audit() {
       .concat(rows.map((r) => [r.at, r.actor.name, r.actor.role, r.action, r.entity, r.entity_id, r.detail ? JSON.stringify(r.detail) : ''].map(esc).join(',')));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-    a.download = `dermalens-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `jale-audit-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
   }
 

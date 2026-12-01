@@ -30,7 +30,7 @@ def login(page, email, pw):
     page.goto(args.app)
     page.evaluate("sessionStorage.clear()")
     page.goto(args.app)
-    expect(page.get_by_text("Welcome to DermaLens")).to_be_visible(timeout=20000)
+    expect(page.get_by_text("Welcome to Jale Facial and Skin Care")).to_be_visible(timeout=20000)
     page.get_by_text("I already have an account", exact=True).click()
     page.get_by_test_id("email").fill(email)
     page.get_by_test_id("password").fill(pw)
@@ -45,7 +45,7 @@ def back(page):
 
 def sign_out(page):
     page.get_by_test_id("sign-out").last.click()
-    expect(page.get_by_text("Welcome to DermaLens")).to_be_visible(timeout=10000)
+    expect(page.get_by_text("Welcome to Jale Facial and Skin Care")).to_be_visible(timeout=10000)
 
 
 with sync_playwright() as p:

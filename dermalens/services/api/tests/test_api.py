@@ -105,7 +105,7 @@ def test_full_flow_with_stub_model_summary_and_clinic(client):
     if res["status"] == "needs_retake":
         pytest.fail(f"synthetic images should pass quality: {res}")
     assert res["route"]["code"] in ("self_care", "iconic_clinic", "dermatologist")
-    assert res["boundary"].startswith("DermaLens provides general skincare information")
+    assert res["boundary"].startswith("Jale Facial and Skin Care provides general skincare information")
     assert res["versions"]["model"] == "dl-stub-0.1.0"
     if res["route"]["code"] != "dermatologist":
         assert res["routine"]["status"] == "ok"

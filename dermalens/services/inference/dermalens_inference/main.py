@@ -6,7 +6,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from .quality import check
 from .service import get_classifier, infer
 
-app = FastAPI(title="DermaLens inference", version="0.1.0")
+app = FastAPI(title="Jale Facial and Skin Care inference", version="0.1.0")
 
 
 @app.get("/health")

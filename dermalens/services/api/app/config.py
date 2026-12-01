@@ -69,7 +69,7 @@ class Settings:
     smtp_port: int = field(default_factory=lambda: int(_env("SMTP_PORT", "587")))
     smtp_user: str = field(default_factory=lambda: _env("SMTP_USER", ""))
     smtp_password: str = field(default_factory=lambda: _env("SMTP_PASSWORD", ""))
-    mail_from: str = field(default_factory=lambda: _env("MAIL_FROM", "DermaLens <no-reply@localhost>"))
+    mail_from: str = field(default_factory=lambda: _env("MAIL_FROM", "Jale Facial and Skin Care <no-reply@localhost>"))
     clinic_notify_email: str = field(default_factory=lambda: _env("CLINIC_NOTIFY_EMAIL", ""))
     access_token_minutes: int = 15
     refresh_token_days: int = 30
@@ -80,7 +80,7 @@ class Settings:
     policy_version: str = "privacy-2026.10"
     questionnaire_version: str = "intake-1.0.0"
     clinic_contact: str = field(default_factory=lambda: _env(
-        "CLINIC_CONTACT", "ICONIC Aesthetic Clinic (add address, phone and booking link)"))
+        "CLINIC_CONTACT", "Jale Facial and Skin Care (add address, phone and booking link)"))
     cors_origins: list[str] = field(default_factory=_cors_origins)
 
     def __post_init__(self) -> None:

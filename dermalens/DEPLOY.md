@@ -1,6 +1,6 @@
-# Deploying DermaLens
+# Deploying Jale Facial and Skin Care
 
-This guide puts DermaLens online for a capstone demo or a small pilot, at no cost:
+This guide puts Jale Facial and Skin Care online for a capstone demo or a small pilot, at no cost:
 
 | Part | Where | Cost |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Photos and PDFs go into a **private Supabase Storage bucket**, because Render's 
 Before you start, put the code in a GitHub repository (Render deploys from GitHub). From the repository root — the folder containing `render.yaml` and `dermalens/`:
 
 ```bash
-git init && git add -A && git commit -m "DermaLens" && git branch -M main
+git init && git add -A && git commit -m "Jale Facial and Skin Care" && git branch -M main
 # create an empty repo on github.com, then:
 git remote add origin https://github.com/<you>/dermalens.git
 git push -u origin main
@@ -57,7 +57,7 @@ That is your **DATA_KEY**. It encrypts patient names, notes, photos and PDFs. St
    | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | your real admin login |
    | `CORS_ORIGINS` | `https://dermalens-app.onrender.com,https://dermalens-web.onrender.com` (both web addresses, comma-separated; fix them after step 4 if Render gave different ones) |
    | `PUBLIC_BASE_URL` | the API's own HTTPS address; share QR links in patient PDFs point here |
-   | `CLINIC_CONTACT` | ICONIC's address, phone and booking link, as it should appear on the PDF |
+   | `CLINIC_CONTACT` | Jale Facial and Skin Care's address, phone and booking link, as it should appear on the PDF |
    | `EXPO_PUBLIC_API_URL` and `VITE_API_URL` | `https://dermalens-api.onrender.com` (the API's address, for each web app; fix it after step 4 if different) |
    | `PUBLIC_WEB_URL` | `https://dermalens-app.onrender.com` (the web app's address; password-reset and verification emails link here) |
    | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | Your email provider's SMTP details, for password resets and email confirmation. Any provider works, for example Brevo's free plan, or Gmail with an app password (`smtp.gmail.com`). Leave `SMTP_HOST` empty to skip email: links then appear only in the API's log on Render. |
@@ -69,7 +69,7 @@ That is your **DATA_KEY**. It encrypts patient names, notes, photos and PDFs. St
    - `https://<api-address>/health` shows `"ok":true` and `"database":"ok"`. Render also uses it to restart the API if the database becomes unreachable.
    - On the sign-in page, use **Forgot your password?** with your admin email. The email should arrive (or, without SMTP, the link appears in the API's log on Render).
    - `https://<api-address>/docs` shows the API documentation.
-   - The `dermalens-app` address opens the DermaLens web app. Sign in with your admin email; you should land on the admin dashboard. Clinic staff, dermatologists and patients use the same address and land on their own pages.
+   - The `dermalens-app` address opens the Jale Facial and Skin Care web app. Sign in with your admin email; you should land on the admin dashboard. Clinic staff, dermatologists and patients use the same address and land on their own pages.
 
 The web version must be served over HTTPS for the camera to work in a phone's browser. Render does this for you.
 
@@ -106,7 +106,7 @@ For the Google Play Store, use `--profile production` (it builds an AAB) and upl
 
 ## Before real patients
 
-The hosting above is fine for a capstone demo. Before ICONIC uses it with real patients, the "Before any pilot" list in README.md still applies: a trained and evaluated model in place of the stub, a verified product catalog, dermatologist sign-off of the rules, `SEED_DEV_ACCOUNTS=0`, and the data-privacy steps (DPIA, NPC registration if required). Patient photos are health-related personal information under the Data Privacy Act, so confirm with the clinic where the data may be hosted; Supabase's region choice and the private bucket policy matter here.
+The hosting above is fine for a capstone demo. Before Jale Facial and Skin Care uses it with real patients, the "Before any pilot" list in README.md still applies: a trained and evaluated model in place of the stub, a verified product catalog, dermatologist sign-off of the rules, `SEED_DEV_ACCOUNTS=0`, and the data-privacy steps (DPIA, NPC registration if required). Patient photos are health-related personal information under the Data Privacy Act, so confirm with the clinic where the data may be hosted; Supabase's region choice and the private bucket policy matter here.
 
 ## Other hosts
 

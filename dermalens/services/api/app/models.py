@@ -1,4 +1,4 @@
-"""ORM models for the DermaLens schema.
+"""ORM models for the Jale Facial and Skin Care schema.
 
 Portable across PostgreSQL 16 (production) and SQLite (local dev / tests):
 UUID columns use SQLAlchemy's `Uuid`, JSON becomes JSONB on PostgreSQL, and

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "DermaLens",
+    "name": "Jale Facial and Skin Care",
     "slug": "dermalens",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -10,7 +10,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "ph.iconic.dermalens",
       "infoPlist": {
-        "NSCameraUsageDescription": "DermaLens uses the camera to take guided face photos and scan clinic QR codes.",
+        "NSCameraUsageDescription": "Jale Facial and Skin Care uses the camera to take guided face photos and scan clinic QR codes.",
         "NSPhotoLibraryUsageDescription": "Choose a face photo for your skin pre-screening."
       }
     },
@@ -35,7 +35,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "DermaLens uses the camera to take guided face photos and scan clinic QR codes.",
+          "cameraPermission": "Jale Facial and Skin Care uses the camera to take guided face photos and scan clinic QR codes.",
           "recordAudioAndroid": false
         }
       ],

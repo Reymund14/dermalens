@@ -33,9 +33,9 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     lifespan=lifespan,
-    title="DermaLens API",
+    title="Jale Facial and Skin Care API",
     version="0.2.0",
-    description="Pre-screening, skincare information and referral API for ICONIC Aesthetic Clinic. "
+    description="Pre-screening, skincare information and referral API for Jale Facial and Skin Care. "
                 "Informational guidance only; not a medical diagnosis.",
 )
 

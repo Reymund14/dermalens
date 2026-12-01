@@ -137,7 +137,7 @@ with sync_playwright() as p:
     with page.expect_download() as dl:
         tid("summary-share").click()
     dl.value.save_as(os.path.join(args.shots, "summary.pdf"))
-    expect(tid("summary-msg")).to_contain_text("Sent to ICONIC")
+    expect(tid("summary-msg")).to_contain_text("Sent to Jale Facial and Skin Care")
     shot(page, "patient-shared")
     tid("nav-home").click()
     expect(page.get_by_role("link", name="Open")).to_be_visible()

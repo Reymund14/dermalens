@@ -11,7 +11,7 @@ from .db import Base
 
 def main() -> None:
     dialect = postgresql.dialect()
-    print("-- DermaLens schema (PostgreSQL 16). Generated from app/models.py; do not edit by hand.")
+    print("-- Jale Facial and Skin Care schema (PostgreSQL 16). Generated from app/models.py; do not edit by hand.")
     print("CREATE EXTENSION IF NOT EXISTS pgcrypto;\n")
     for table in Base.metadata.sorted_tables:
         print(str(CreateTable(table).compile(dialect=dialect)).strip() + ";\n")

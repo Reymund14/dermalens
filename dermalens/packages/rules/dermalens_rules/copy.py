@@ -9,7 +9,7 @@ from __future__ import annotations
 COPY_VERSION = "copy-1.0.0"
 
 BOUNDARY_STATEMENT = (
-    "DermaLens provides general skincare information and a visual pre-screening of cosmetic "
+    "Jale Facial and Skin Care provides general skincare information and a visual pre-screening of cosmetic "
     "skin concerns. It does not diagnose, treat, or rule out any disease. Results are not a "
     "substitute for an examination by a licensed physician. If you have a changing mole, a sore "
     "that does not heal, pain, bleeding, rapid spreading, fever, or any concern about your "
@@ -47,7 +47,7 @@ ROUTES = {
     "urgent_care": {
         "title": "Please seek medical care promptly",
         "body": "What you described needs a doctor today. Go to an emergency room or see a physician as soon as you can. "
-                "DermaLens will not suggest a routine for this.",
+                "Jale Facial and Skin Care will not suggest a routine for this.",
         "tone": "urgent",
         "cta": "Find urgent care",
     },
@@ -59,16 +59,16 @@ ROUTES = {
         "cta": "Find a dermatologist",
     },
     "iconic_clinic": {
-        "title": "A consultation at ICONIC Aesthetic Clinic may help",
+        "title": "A consultation at Jale Facial and Skin Care may help",
         "body": "Your photos show cosmetic concerns that may benefit from a professional consultation. "
-                "You can share a pre-screening summary with ICONIC staff before your visit.",
+                "You can share a pre-screening summary with Jale Facial and Skin Care staff before your visit.",
         "tone": "info",
-        "cta": "Book with ICONIC",
+        "cta": "Book with Jale Facial and Skin Care",
     },
     "self_care": {
         "title": "An at-home routine is a reasonable start",
         "body": "Your photos show mild cosmetic concerns or none. Start the routine below and check again in 6 to 8 weeks. "
-                "You can still book a consultation at ICONIC at any time.",
+                "You can still book a consultation at Jale Facial and Skin Care at any time.",
         "tone": "ok",
         "cta": "See my routine",
     },

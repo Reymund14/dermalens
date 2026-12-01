@@ -258,7 +258,7 @@ def make_summary(session_id: str, body: SummaryIn, request: Request, tasks: Back
         raise HTTPException(409, "the assessment is not complete")
     consents = latest_consents(db, user.id)
     if body.share_with_iconic and not consents.get("share_with_clinic"):
-        raise HTTPException(403, "turn on 'share with ICONIC' consent first")
+        raise HTTPException(403, "turn on 'share with Jale Facial and Skin Care' consent first")
     summary_id = uuid.uuid4()
     token = secrets.token_urlsafe(24) if body.share_with_iconic else None
     base = (settings.public_base_url or str(request.base_url)).rstrip("/")
@@ -281,8 +281,8 @@ def make_summary(session_id: str, body: SummaryIn, request: Request, tasks: Back
     if token and settings.clinic_notify_email:
         # Deliberately says nothing about the patient or the findings: email is not a safe channel.
         tasks.add_task(mailer.send, settings.clinic_notify_email, "clinic_new_case",
-                       "New DermaLens pre-screening summary",
-                       "A patient shared a new pre-screening summary with ICONIC.\n"
+                       "New Jale Facial and Skin Care pre-screening summary",
+                       "A patient shared a new pre-screening summary with Jale Facial and Skin Care.\n"
                        f"Open the clinic inbox to follow up: {settings.public_web_url}/#/inbox")
     return {"summary_id": str(summary_id), "pdf_url": f"/api/v1/summaries/{summary_id}/pdf",
             "shared_with": row.shared_with, "share_url": share_url,
@@ -299,7 +299,7 @@ def summary_pdf(summary_id: str, request: Request, user: M.User = Depends(patien
     audit(db, user, "download_pdf", "consultation_summary", summary_id, request)
     db.commit()
     return Response(storage.get(row.pdf_object_key), media_type="application/pdf",
-                    headers={"Content-Disposition": f'attachment; filename="dermalens-summary-{summary_id[:8]}.pdf"'})
+                    headers={"Content-Disposition": f'attachment; filename="jale-summary-{summary_id[:8]}.pdf"'})
 
 
 # ----- Data subject rights ----------------------------------------------------

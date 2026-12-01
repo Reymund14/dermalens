@@ -1,4 +1,4 @@
-// DermaLens API client for the web app (all roles).
+// Jale Facial and Skin Care API client for the web app (all roles).
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000';
 
 const KEY = 'dermalens.web.tokens';

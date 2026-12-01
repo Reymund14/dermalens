@@ -43,7 +43,7 @@ export function Results({ navigation, route: nav }: Props<'Results'>) {
   const primary = {
     urgent_care: <Button title="Call 911 (Philippines emergency)" kind="danger" onPress={() => Linking.openURL('tel:911')} />,
     dermatologist: <Button testID="cta" title="Find a dermatologist" onPress={() => navigation.navigate('Referral', { sessionId: sid, kind: 'dermatologist' })} />,
-    iconic_clinic: <Button testID="cta" title="Book with ICONIC" onPress={() => navigation.navigate('Referral', { sessionId: sid, kind: 'iconic' })} />,
+    iconic_clinic: <Button testID="cta" title="Book with Jale Facial and Skin Care" onPress={() => navigation.navigate('Referral', { sessionId: sid, kind: 'iconic' })} />,
     self_care: <Button testID="cta" title="See my routine" onPress={() => navigation.navigate('Routine', { sessionId: sid })} />,
   }[code];
 
@@ -79,11 +79,11 @@ export function Results({ navigation, route: nav }: Props<'Results'>) {
           </View>
         </Card>
       ))}
-      {r.findings?.some((f) => f.uncertain) ? <P muted>“Uncertain” means the photos were not clear enough to be sure. ICONIC staff will see this flagged.</P> : null}
+      {r.findings?.some((f) => f.uncertain) ? <P muted>“Uncertain” means the photos were not clear enough to be sure. Jale Facial and Skin Care staff will see this flagged.</P> : null}
       <Boundary text={r.boundary} />
       <Pressable onPress={() => navigation.navigate('Referral', { sessionId: sid, kind: code === 'iconic_clinic' ? 'dermatologist' : 'iconic' })}>
         <Text style={{ color: C.primary, fontSize: 15, textAlign: 'center', marginVertical: 6 }}>
-          {code === 'iconic_clinic' ? 'Prefer a dermatologist? Find one' : 'Book with ICONIC anyway'}
+          {code === 'iconic_clinic' ? 'Prefer a dermatologist? Find one' : 'Book with Jale Facial and Skin Care anyway'}
         </Text>
       </Pressable>
     </Screen>
@@ -98,7 +98,7 @@ function Step({ s }: { s: RoutineStep }) {
       <Text style={{ fontSize: 17, fontWeight: '700', color: C.text }}>{s.product.brand} {s.product.name}</Text>
       <Text style={{ fontSize: 15, color: C.text, marginTop: 4, lineHeight: 21 }}>{s.why}</Text>
       <Text style={{ fontSize: 13, color: C.muted, marginTop: 6 }}>FDA notification: {s.product.fda_notification_no}
-        {s.product.price_php ? `  ·  ₱${s.product.price_php.toFixed(0)}` : ''}{s.product.stocked_by_iconic ? '  ·  Available at ICONIC' : ''}</Text>
+        {s.product.price_php ? `  ·  ₱${s.product.price_php.toFixed(0)}` : ''}{s.product.stocked_by_iconic ? '  ·  Available at Jale Facial and Skin Care' : ''}</Text>
       {s.patch_test ? <Text style={{ fontSize: 14, color: C.caution, marginTop: 6 }}>New active: patch-test first</Text> : null}
     </Card>
   );
@@ -127,7 +127,7 @@ export function Routine({ navigation, route: nav }: Props<'Routine'>) {
           </View>
           {rt[tab].map((s) => <Step key={`${tab}-${s.step}`} s={s} />)}
           {rt.notes.length ? <Card style={{ backgroundColor: C.infoBg }}>{rt.notes.map((n) => <P key={n}>{n}</P>)}</Card> : null}
-          <P muted>Introduce one new product every 2 weeks. Check again with DermaLens in 6 to 8 weeks.</P>
+          <P muted>Introduce one new product every 2 weeks. Check again with Jale Facial and Skin Care in 6 to 8 weeks.</P>
         </>
       )}
       <Boundary text={r.boundary} />
@@ -139,14 +139,14 @@ export function Referral({ navigation, route: nav }: Props<'Referral'>) {
   const iconic = nav.params.kind === 'iconic';
   return (
     <Screen footer={<>
-      <Button testID="referral-summary" title={iconic ? 'Share a summary with ICONIC' : 'Get a summary to bring'} onPress={() => navigation.navigate('Summary', { sessionId: nav.params.sessionId })} />
-      {iconic ? <Button title="Contact ICONIC" kind="secondary" onPress={() => Linking.openURL('https://www.google.com/search?q=ICONIC+Aesthetic+Clinic')} /> :
+      <Button testID="referral-summary" title={iconic ? 'Share a summary with Jale Facial and Skin Care' : 'Get a summary to bring'} onPress={() => navigation.navigate('Summary', { sessionId: nav.params.sessionId })} />
+      {iconic ? <Button title="Contact Jale Facial and Skin Care" kind="secondary" onPress={() => Linking.openURL('https://www.google.com/search?q=Jale+Facial+and+Skin+Care')} /> :
         <Button title="Find a board-certified dermatologist" kind="secondary" onPress={() => Linking.openURL('https://www.google.com/search?q=Philippine+Dermatological+Society+find+a+dermatologist')} />}
     </>}>
-      <H1>{iconic ? 'ICONIC Aesthetic Clinic' : 'See a dermatologist'}</H1>
+      <H1>{iconic ? 'Jale Facial and Skin Care' : 'See a dermatologist'}</H1>
       {iconic ? (
         <>
-          <P>A consultation lets ICONIC staff look at your skin in person and talk through options.</P>
+          <P>A consultation lets Jale Facial and Skin Care staff look at your skin in person and talk through options.</P>
           <P>Nothing is booked or treated without an in-person assessment.</P>
         </>
       ) : (
@@ -178,13 +178,13 @@ export function Summary({ route: nav }: Props<'Summary'>) {
         const blob = await (await fetch(url, { headers })).blob();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `dermalens-summary-${s.summary_id.slice(0, 8)}.pdf`;
+        a.download = `jale-summary-${s.summary_id.slice(0, 8)}.pdf`;
         a.click();
       } else {
-        const file = await File.downloadFileAsync(url, new File(Paths.cache, `dermalens-summary-${s.summary_id.slice(0, 8)}.pdf`), { headers, idempotent: true });
+        const file = await File.downloadFileAsync(url, new File(Paths.cache, `jale-summary-${s.summary_id.slice(0, 8)}.pdf`), { headers, idempotent: true });
         if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(file.uri, { mimeType: 'application/pdf', dialogTitle: 'Share your summary' });
       }
-      setDone(share ? 'Sent to ICONIC. Staff can open it for 30 days after logging in.' : 'Your summary is ready.');
+      setDone(share ? 'Sent to Jale Facial and Skin Care. Staff can open it for 30 days after logging in.' : 'Your summary is ready.');
     } catch {
       setError('Could not create the summary. Try again.');
     } finally {
@@ -195,13 +195,13 @@ export function Summary({ route: nav }: Props<'Summary'>) {
   return (
     <Screen footer={<>
       <Button testID="summary-pdf" title="Download PDF" busy={busy === 'pdf'} onPress={() => make(false)} />
-      <Button testID="summary-share" title="Send to ICONIC" kind="secondary" busy={busy === 'share'}
+      <Button testID="summary-share" title="Send to Jale Facial and Skin Care" kind="secondary" busy={busy === 'share'}
         disabled={!consent} onPress={() => make(true)} />
     </>}>
       <H1>Pre-screening summary</H1>
       <P>A two-page summary of your answers, photos, results and routine, for clinic staff or your dermatologist.</P>
       <P muted>It is a pre-screening aid, not a diagnosis.</P>
-      {consent === false ? <Card><P>To send it to ICONIC, turn on “Share summaries with ICONIC” in Settings › Privacy.</P></Card> : null}
+      {consent === false ? <Card><P>To send it to Jale Facial and Skin Care, turn on “Share summaries with Jale Facial and Skin Care” in Settings › Privacy.</P></Card> : null}
       {done ? <Card style={{ backgroundColor: C.okBg, borderColor: C.ok }}><Text testID="summary-done" style={{ color: C.ok, fontSize: 16, fontWeight: '600' }}>{done}</Text></Card> : null}
       <ErrorText error={error} />
     </Screen>

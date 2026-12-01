@@ -73,7 +73,7 @@ export function StaffInbox({ navigation }: Props<'StaffInbox'>) {
     <Screen>
       <H1>Clinic inbox</H1>
       {me ? <Who name={me.display_name} role={me.role} /> : null}
-      <P muted>Summaries patients chose to share with ICONIC. Patients appear by initials only, and every view is logged.</P>
+      <P muted>Summaries patients chose to share with Jale Facial and Skin Care. Patients appear by initials only, and every view is logged.</P>
       <Segmented options={FILTERS} value={filter} onChange={setFilter} />
       <ErrorText error={error} />
       {rows === null ? <P muted>Loading…</P> : rows.length === 0 ? <Card><P muted>Nothing here.</P></Card> : null}
@@ -109,7 +109,7 @@ async function downloadPdf(summaryId: string) {
     const blob = await (await fetch(url, { headers })).blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `dermalens-summary-${summaryId.slice(0, 8)}.pdf`;
+    a.download = `jale-summary-${summaryId.slice(0, 8)}.pdf`;
     a.click();
   } else {
     const file = await File.downloadFileAsync(url, new File(Paths.cache, `summary-${summaryId.slice(0, 8)}.pdf`), { headers, idempotent: true });

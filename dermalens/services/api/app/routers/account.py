@@ -65,8 +65,8 @@ def _redeem(db: Session, raw: str, purpose: str) -> M.User:
 def send_verification(db: Session, user: M.User, tasks: BackgroundTasks) -> None:
     raw = _issue(db, user, "verify")
     link = f"{settings.public_web_url}/#/verify/{raw}"
-    tasks.add_task(mailer.send, user.email, "verify_email", "Confirm your DermaLens email",
-                   f"Hello,\n\nPlease confirm this email address for your DermaLens account:\n{link}\n\n"
+    tasks.add_task(mailer.send, user.email, "verify_email", "Confirm your Jale Facial and Skin Care email",
+                   f"Hello,\n\nPlease confirm this email address for your Jale Facial and Skin Care account:\n{link}\n\n"
                    "The link works for 7 days.")
 
 
@@ -103,8 +103,8 @@ def forgot_password(body: EmailIn, tasks: BackgroundTasks, request: Request, db:
         link = f"{settings.public_web_url}/#/reset/{raw}"
         audit(db, None, "password_reset_requested", "user", user.id, request)
         db.commit()
-        tasks.add_task(mailer.send, user.email, "password_reset", "Reset your DermaLens password",
-                       f"Hello,\n\nSomeone asked to reset the password for this DermaLens account.\n"
+        tasks.add_task(mailer.send, user.email, "password_reset", "Reset your Jale Facial and Skin Care password",
+                       f"Hello,\n\nSomeone asked to reset the password for this Jale Facial and Skin Care account.\n"
                        f"To choose a new password, open:\n{link}\n\nThe link works for 30 minutes, once.")
     return {"ok": True, "message": "If that email has an account, a reset link is on its way."}
 

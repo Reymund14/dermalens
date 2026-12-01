@@ -1,8 +1,8 @@
-# DermaLens
+# Jale Facial and Skin Care
 
-AI-based mobile skin image pre-screening and skincare information system for ICONIC Aesthetic Clinic, built from the *DermaLens — Full Development Roadmap*.
+AI-based mobile skin image pre-screening and skincare information system for Jale Facial and Skin Care, built from the *Jale Facial and Skin Care — Full Development Roadmap*.
 
-> DermaLens provides general skincare information and a visual pre-screening of cosmetic skin concerns. It does not diagnose, treat, or rule out any disease.
+> Jale Facial and Skin Care provides general skincare information and a visual pre-screening of cosmetic skin concerns. It does not diagnose, treat, or rule out any disease.
 
 ## What is here
 
@@ -77,11 +77,11 @@ Everyone signs in on the same screen; the app opens the home screen for the acco
 | Role | Gets an account by | Home screen | Can do |
 | --- | --- | --- | --- |
 | Patient | Signing up in the app | Check history | Run checks, see results and routines, make and share a PDF summary, export or delete their data |
-| Clinic staff | Admin creates it | Clinic inbox | See summaries patients shared with ICONIC (initials only, plus the photos), open a QR link, track follow-up (new, contacted, booked, no response, closed), add a staff note, mark reviewed, download the PDF |
+| Clinic staff | Admin creates it | Clinic inbox | See summaries patients shared with Jale Facial and Skin Care (initials only, plus the photos), open a QR link, track follow-up (new, contacted, booked, no response, closed), add a staff note, mark reviewed, download the PDF |
 | Dermatologist | Admin creates it | Review queue | Everything clinic staff can see, plus an independent review of each case (own route, agree or not with each finding, note), the agreement figures (route agreement, missed referrals, referral sensitivity, per-concern agreement), and sign-off of the current triage and rule-set version |
 | Admin | Admin creates it | Dashboard | Usage counts, staff accounts (create, disable, reset password, change role; never their own), product catalog (FDA verification, delisting), rules (adding one bumps the version and voids the sign-off), model versions, retention and re-verification jobs, audit log |
 
-Disabled accounts cannot log in or refresh, and requests with an existing token are refused at once. Staff never see a patient's name or email; the audit log shows patients only as "patient". The per-role roadmap is in the *DermaLens Role-Based Access Roadmap* document.
+Disabled accounts cannot log in or refresh, and requests with an existing token are refused at once. Staff never see a patient's name or email; the audit log shows patients only as "patient". The per-role roadmap is in the *Jale Facial and Skin Care Role-Based Access Roadmap* document.
 
 Development accounts (created only when `SEED_DEV_ACCOUNTS=1`; `./dev.sh` sets it, and it must stay off in production):
 
@@ -116,7 +116,7 @@ Email goes out through any SMTP provider (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
 2. It opens a capture session and gets three signed upload URLs (5-minute expiry). Each photo is re-encoded on the phone (drops EXIF), uploaded, re-encoded again on the server, and quality-checked immediately so the user can retake.
 3. Submit runs inference, then the triage cascade (`packages/rules/dermalens_rules/triage.py`), then the routine builder (`recommend.py`). If server quality fails, the user gets one retake; a second failure routes to a dermatologist.
 4. Every inference, triage decision and routine is stored with the model version, rule-set version, catalog snapshot time and an input hash that proves the routine is reproducible.
-5. The patient can download a two-page PDF summary or, with the "share with ICONIC" consent, send it to clinic staff. Staff open it via the QR code only after logging in, and every view is written to `audit_log`.
+5. The patient can download a two-page PDF summary or, with the "share with Jale Facial and Skin Care" consent, send it to clinic staff. Staff open it via the QR code only after logging in, and every view is written to `audit_log`.
 
 ## Differences from the roadmap
 

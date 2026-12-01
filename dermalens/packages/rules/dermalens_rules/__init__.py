@@ -1,4 +1,4 @@
-"""DermaLens rules package: triage cascade and deterministic routine builder.
+"""Jale Facial and Skin Care rules package: triage cascade and deterministic routine builder.
 
 Pure functions, no I/O. Versioned with the rule set.
 """

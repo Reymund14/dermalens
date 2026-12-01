@@ -192,7 +192,7 @@ export function NewCheck() {
       {urgent.length ? (
         <div className="notice error" data-testid="urgent-banner" style={{ border: '1px solid var(--danger)' }}>
           <b style={{ fontSize: 17 }}>Please seek medical care promptly.</b><br />
-          What you described needs a doctor today. Go to an emergency room or see a physician as soon as you can (Philippines emergency: 911). DermaLens will not suggest a routine for this.
+          What you described needs a doctor today. Go to an emergency room or see a physician as soon as you can (Philippines emergency: 911). Jale Facial and Skin Care will not suggest a routine for this.
           <div style={{ marginTop: 8 }}><button className="btn danger small" onClick={() => setAnswers({ ...answers, ...Object.fromEntries(urgent.map((f) => [f.code, false])) })}>I answered by mistake</button></div>
         </div>
       ) : null}
@@ -366,7 +366,7 @@ function RoutineList({ steps }: { steps: RoutineStep[] }) {
           <div className="muted small">Step {s.step} · {s.slot[0].toUpperCase() + s.slot.slice(1)} · {s.frequency.replace(/_/g, ' ')}</div>
           <b>{s.product.brand} {s.product.name}</b>
           <div>{s.why}</div>
-          <div className="muted small">FDA notification: {s.product.fda_notification_no ?? '–'}{s.product.price_php ? ` · ₱${s.product.price_php}` : ''}{s.product.stocked_by_iconic ? ' · Available at ICONIC' : ''}</div>
+          <div className="muted small">FDA notification: {s.product.fda_notification_no ?? '–'}{s.product.price_php ? ` · ₱${s.product.price_php}` : ''}{s.product.stocked_by_iconic ? ' · Available at Jale Facial and Skin Care' : ''}</div>
           {s.patch_test ? <div className="small" style={{ color: 'var(--caution)', fontWeight: 600 }}>New active: patch-test first</div> : null}
         </div>
       ))}
@@ -427,8 +427,8 @@ export function ResultPage({ sessionId }: { sessionId: string }) {
     try {
       if (share && !consents.share_with_clinic) setConsents(await Patient.setConsent('share_with_clinic', true));
       const s = await Patient.summary(sessionId, share);
-      await download(s.pdf_url, `dermalens-summary-${s.summary_id.slice(0, 8)}.pdf`);
-      setMsg({ kind: 'ok', text: share ? 'Sent to ICONIC. Staff can open it for 30 days after signing in. A copy was downloaded for you.' : 'Your summary was downloaded.' });
+      await download(s.pdf_url, `jale-summary-${s.summary_id.slice(0, 8)}.pdf`);
+      setMsg({ kind: 'ok', text: share ? 'Sent to Jale Facial and Skin Care. Staff can open it for 30 days after signing in. A copy was downloaded for you.' : 'Your summary was downloaded.' });
     } catch (e) { setMsg({ kind: 'error', text: errMsg(e) }); } finally { setBusy(null); }
   }
 
@@ -493,12 +493,12 @@ export function ResultPage({ sessionId }: { sessionId: string }) {
           ) : null}
           <div className="card">
             <h2>Pre-screening summary</h2>
-            <p className="muted">A two-page PDF with your answers, the photo findings and your routine. Bring it to a consultation, or send it to ICONIC staff before your visit.</p>
+            <p className="muted">A two-page PDF with your answers, the photo findings and your routine. Bring it to a consultation, or send it to Jale Facial and Skin Care staff before your visit.</p>
             <div className="row">
               <button className="btn" onClick={() => summary(false)} disabled={!!busy} data-testid="summary-pdf">{busy === 'pdf' ? 'Preparing…' : 'Download PDF'}</button>
-              <button className="btn secondary" onClick={() => summary(true)} disabled={!!busy} data-testid="summary-share">{busy === 'share' ? 'Sending…' : 'Send to ICONIC'}</button>
+              <button className="btn secondary" onClick={() => summary(true)} disabled={!!busy} data-testid="summary-share">{busy === 'share' ? 'Sending…' : 'Send to Jale Facial and Skin Care'}</button>
             </div>
-            {!consents.share_with_clinic ? <p className="muted small">Sending turns on the “Share summaries with ICONIC” choice. You can turn it off in Privacy and account.</p> : null}
+            {!consents.share_with_clinic ? <p className="muted small">Sending turns on the “Share summaries with Jale Facial and Skin Care” choice. You can turn it off in Privacy and account.</p> : null}
             {msg ? <div style={{ marginTop: 10 }} data-testid="summary-msg"><Notice kind={msg.kind}>{msg.text}</Notice></div> : null}
           </div>
         </div>
@@ -523,12 +523,12 @@ export function Settings() {
     const data = await Patient.exportData();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-    a.download = 'dermalens-my-data.json';
+    a.download = 'jale-my-data.json';
     a.click();
     setMsg({ kind: 'ok', text: 'Your data was downloaded.' });
   }
   async function remove() {
-    if (!window.confirm('Delete your DermaLens account, photos and summaries? This cannot be undone.')) return;
+    if (!window.confirm('Delete your Jale Facial and Skin Care account, photos and summaries? This cannot be undone.')) return;
     await Patient.deleteAccount();
     window.location.hash = '#/login';
     window.location.reload();

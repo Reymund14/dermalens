@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page.goto(args.app)
 
     tid = page.get_by_test_id
-    expect(page.get_by_text("Welcome to DermaLens")).to_be_visible(timeout=20000)
+    expect(page.get_by_text("Welcome to Jale Facial and Skin Care")).to_be_visible(timeout=20000)
     shot(page, "welcome")
     tid("get-started").click()
     expect(page.get_by_text("Before you start")).to_be_visible()

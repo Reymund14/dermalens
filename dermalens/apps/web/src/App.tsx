@@ -105,7 +105,7 @@ export function App() {
     <div className="shell">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <aside className="side" aria-label="Main menu">
-        <div className="brand"><Logo /><div>DermaLens<small>{me.role === 'patient' ? 'Skin pre-screening' : 'ICONIC Aesthetic Clinic'}</small></div></div>
+        <div className="brand"><Logo /><div>Jale Facial and Skin Care<small>Skin pre-screening</small></div></div>
         {nav.map((n) => {
           const b = badge(n.path, notes);
           return (

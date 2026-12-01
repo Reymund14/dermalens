@@ -8,7 +8,7 @@ import { C, Card, H2, P, TONES } from '../ui';
 export const ROUTE_META: Record<string, { label: string; tone: string }> = {
   urgent_care: { label: 'Urgent care', tone: 'urgent' },
   dermatologist: { label: 'Dermatologist', tone: 'caution' },
-  iconic_clinic: { label: 'ICONIC consult', tone: 'info' },
+  iconic_clinic: { label: 'Jale Facial and Skin Care consult', tone: 'info' },
   self_care: { label: 'Self-care', tone: 'ok' },
 };
 

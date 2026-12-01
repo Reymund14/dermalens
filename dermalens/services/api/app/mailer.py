@@ -14,7 +14,7 @@ from .db import SessionLocal
 log = logging.getLogger("dermalens.mail")
 logging.basicConfig(level=logging.INFO)
 
-FOOTER = ("\n\n--\nDermaLens, a skincare pre-screening service of ICONIC Aesthetic Clinic.\n"
+FOOTER = ("\n\n--\nJale Facial and Skin Care, a skincare pre-screening service of Jale Facial and Skin Care.\n"
           "If you did not expect this email, you can ignore it.")
 
 

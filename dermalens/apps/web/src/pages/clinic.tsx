@@ -43,7 +43,7 @@ export function Inbox() {
   return (
     <>
       <div className="pagehead">
-        <div><h1>Clinic inbox</h1><p className="muted" style={{ margin: 0 }}>Summaries patients chose to share with ICONIC. Patients appear by initials only, and every view is logged.</p></div>
+        <div><h1>Clinic inbox</h1><p className="muted" style={{ margin: 0 }}>Summaries patients chose to share with Jale Facial and Skin Care. Patients appear by initials only, and every view is logged.</p></div>
         <form className="row" onSubmit={(e) => { e.preventDefault(); const t = qr.trim().split('/').pop(); if (t) go(`qr/${t}`); }}>
           <input type="text" placeholder="Paste the link from a patient's QR code" value={qr} onChange={(e) => setQr(e.target.value)} style={{ width: 300 }} />
           <button className="btn secondary" disabled={!qr.trim()}>Open</button>

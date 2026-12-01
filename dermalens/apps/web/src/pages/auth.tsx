@@ -20,7 +20,7 @@ export function AuthPage({ mode, onSignedIn }: { mode: 'login' | 'signup'; onSig
       onSignedIn(signup ? await Auth.register(email.trim(), password) : await Auth.login(email.trim(), password));
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) setError('Wrong email or password.');
-      else if (err instanceof ApiError && err.status === 403) setError('This account is disabled. Contact your DermaLens admin.');
+      else if (err instanceof ApiError && err.status === 403) setError('This account is disabled. Contact your Jale Facial and Skin Care admin.');
       else if (err instanceof ApiError && (err.status === 423 || err.status === 429)) setError(err.message.charAt(0).toUpperCase() + err.message.slice(1).replace(/\.$/, '') + '.');
       else setError(errMsg(err));
     } finally {
@@ -33,19 +33,19 @@ export function AuthPage({ mode, onSignedIn }: { mode: 'login' | 'signup'; onSig
       <div style={{ width: '100%', maxWidth: signup ? 520 : 420 }}>
         <div className="row" style={{ justifyContent: 'center', marginBottom: 18, gap: 10 }}>
           <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2F5D8A" /><circle cx="16" cy="16" r="7" fill="none" stroke="#fff" strokeWidth="3" /><path d="M16 9a7 7 0 0 0 0 14z" fill="#fff" /></svg>
-          <span style={{ fontSize: 22, fontWeight: 700 }}>DermaLens</span>
+          <span style={{ fontSize: 22, fontWeight: 700 }}>Jale Facial and Skin Care</span>
         </div>
         <form className="card" onSubmit={submit} style={{ padding: 28 }}>
           <h1 style={{ marginBottom: 6 }}>{signup ? 'Create your account' : 'Sign in'}</h1>
           <p className="muted" style={{ marginTop: 0 }}>
-            {signup ? 'A skincare pre-screening companion from ICONIC Aesthetic Clinic.' : 'Patients, ICONIC staff, dermatologists and admins all sign in here.'}
+            {signup ? 'A skincare pre-screening companion from Jale Facial and Skin Care.' : 'Patients, Jale Facial and Skin Care staff, dermatologists and admins all sign in here.'}
           </p>
           {signup ? (
             <div className="notice info" style={{ color: 'var(--text)' }}>
               <b>What this is not.</b> {BOUNDARY}
               <label className="check" style={{ display: 'flex', marginTop: 10 }}>
                 <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} data-testid="accept-boundary" />
-                I understand DermaLens gives information, not a diagnosis.
+                I understand Jale Facial and Skin Care gives information, not a diagnosis.
               </label>
             </div>
           ) : null}
@@ -69,8 +69,8 @@ export function AuthPage({ mode, onSignedIn }: { mode: 'login' | 'signup'; onSig
 
 const CONSENTS = [
   { purpose: 'image_storage', title: 'Keep my photos', body: 'Store photos for 12 months so you can compare progress. Off: photos are deleted within 24 hours.' },
-  { purpose: 'share_with_clinic', title: 'Share summaries with ICONIC', body: 'Lets you send a pre-screening summary to ICONIC staff before a visit.' },
-  { purpose: 'model_improvement', title: 'Help improve DermaLens', body: 'Allow de-identified photos to be used to train future versions. You can withdraw any time.' },
+  { purpose: 'share_with_clinic', title: 'Share summaries with Jale Facial and Skin Care', body: 'Lets you send a pre-screening summary to Jale Facial and Skin Care staff before a visit.' },
+  { purpose: 'model_improvement', title: 'Help improve Jale Facial and Skin Care', body: 'Allow de-identified photos to be used to train future versions. You can withdraw any time.' },
 ];
 export { CONSENTS };
 

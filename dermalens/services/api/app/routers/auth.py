@@ -64,7 +64,7 @@ def login(body: LoginIn, request: Request, db: Session = Depends(get_db)):
             db.commit()
         raise HTTPException(401, "wrong email or password")
     if user.disabled_at is not None:
-        raise HTTPException(403, "this account is disabled; contact your DermaLens admin")
+        raise HTTPException(403, "this account is disabled; contact your Jale Facial and Skin Care admin")
     user.failed_logins, user.locked_until = 0, None
     audit(db, user, "login", "user", user.id, request)
     return _tokens(db, user)

@@ -165,7 +165,7 @@ def test_invariants(profile, catalog):
     try:
         r1 = build_routine(ctx)
     except NoSafeProduct:
-        return  # surfaced to the user as "ask ICONIC staff"; never an unsafe routine
+        return  # surfaced to the user as "ask Jale Facial and Skin Care staff"; never an unsafe routine
     # 1. No product contains a declared allergen or family member, or fails any hard filter.
     for it in r1.items:
         assert not (it.product.ingredient_ids & intake.allergen_ingredient_ids)

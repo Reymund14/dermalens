@@ -134,7 +134,7 @@ def render_pdf(data: dict, image_keys: dict[str, str], share_url: str | None) ->
     qr = f"<img class='qr' src='{_qr(share_url)}'/>" if share_url else ""
     ver = data["versions"] or {}
     html = f"""<!doctype html><html><head><meta charset='utf-8'><style>
-      @page {{ size: A4; margin: 12mm 12mm 14mm; @bottom-center {{ content: "DermaLens pre-screening summary · page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; }} }}
+      @page {{ size: A4; margin: 12mm 12mm 14mm; @bottom-center {{ content: "Jale Facial and Skin Care pre-screening summary · page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; }} }}
       body {{ font-family: sans-serif; font-size: 8.8pt; color: #1b1b1b; }}
       h1 {{ font-size: 15pt; margin: 0 0 2mm; }} h2 {{ font-size: 10.5pt; margin: 3.5mm 0 1.5mm; border-bottom: 1px solid #ccc; }}
       h3 {{ font-size: 10pt; margin: 2mm 0 1mm; }}

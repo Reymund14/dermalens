@@ -33,7 +33,7 @@ export function CaptureGuide({ navigation }: Props<'CaptureGuide'>) {
         <P>• Glasses off, hair pulled back</P>
         <P>• Face a window or a bright, even light. No flash</P>
         <P>• Hold the phone at arm’s length</P>
-        <P style={{ marginBottom: 0 }}>• Beauty mode and filters off (DermaLens uses the plain camera)</P>
+        <P style={{ marginBottom: 0 }}>• Beauty mode and filters off (Jale Facial and Skin Care uses the plain camera)</P>
       </Card>
       <P muted>Location data and other hidden photo details are removed before upload.</P>
     </Screen>

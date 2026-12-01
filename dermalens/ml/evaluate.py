@@ -1,4 +1,4 @@
-"""Level 2 evaluation: classification metrics for the DermaLens model.
+"""Level 2 evaluation: classification metrics for the Jale Facial and Skin Care model.
 
 Input: a CSV with one row per test session and columns
     person_id, fitzpatrick (1-6),
