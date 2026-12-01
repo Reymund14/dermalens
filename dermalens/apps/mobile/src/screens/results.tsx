@@ -127,7 +127,7 @@ export function Routine({ navigation, route: nav }: Props<'Routine'>) {
           </View>
           {rt[tab].map((s) => <Step key={`${tab}-${s.step}`} s={s} />)}
           {rt.notes.length ? <Card style={{ backgroundColor: C.infoBg }}>{rt.notes.map((n) => <P key={n}>{n}</P>)}</Card> : null}
-          <P muted>Introduce one new product every 2 weeks. Check again with Jale Facial and Skin Care in 6 to 8 weeks.</P>
+          <P muted>Introduce one new product every 2 weeks. Check again with DermaLens in 6 to 8 weeks.</P>
         </>
       )}
       <Boundary text={r.boundary} />
@@ -178,10 +178,10 @@ export function Summary({ route: nav }: Props<'Summary'>) {
         const blob = await (await fetch(url, { headers })).blob();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `jale-summary-${s.summary_id.slice(0, 8)}.pdf`;
+        a.download = `dermalens-summary-${s.summary_id.slice(0, 8)}.pdf`;
         a.click();
       } else {
-        const file = await File.downloadFileAsync(url, new File(Paths.cache, `jale-summary-${s.summary_id.slice(0, 8)}.pdf`), { headers, idempotent: true });
+        const file = await File.downloadFileAsync(url, new File(Paths.cache, `dermalens-summary-${s.summary_id.slice(0, 8)}.pdf`), { headers, idempotent: true });
         if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(file.uri, { mimeType: 'application/pdf', dialogTitle: 'Share your summary' });
       }
       setDone(share ? 'Sent to Jale Facial and Skin Care. Staff can open it for 30 days after logging in.' : 'Your summary is ready.');

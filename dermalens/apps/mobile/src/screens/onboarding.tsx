@@ -16,7 +16,7 @@ export function Welcome({ navigation }: Props<'Welcome'>) {
           <Text style={{ fontSize: 40, color: C.primary }}>◐</Text>
         </View>
       </View>
-      <H1>Welcome to Jale Facial and Skin Care</H1>
+      <H1>Welcome to DermaLens</H1>
       <P>A skincare pre-screening companion from Jale Facial and Skin Care.</P>
       <P>In about 6 minutes you will answer a few questions, take three guided face photos, and get:</P>
       <Card>
@@ -35,7 +35,7 @@ export function BoundaryScreen({ navigation }: Props<'Boundary'>) {
   return (
     <Screen footer={<Button testID="boundary-continue" title="Continue" disabled={!ok} onPress={() => navigation.navigate('Auth', { mode: 'signup' })} />}>
       <H1>Before you start</H1>
-      <P>Jale Facial and Skin Care is for information and pre-screening only.</P>
+      <P>DermaLens is for information and pre-screening only.</P>
       <Boundary text={text} />
       <Pressable testID="boundary-ack" accessibilityRole="checkbox" accessibilityState={{ checked: ok }} onPress={() => setOk(!ok)}
         style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }}>
@@ -74,7 +74,7 @@ export function AuthScreen({ navigation, route }: Props<'Auth'>) {
       }
     } catch (e) {
       const d = e instanceof ApiError ? e.detail : null;
-      if (e instanceof ApiError && e.status === 403 && !signup) return setError('This account is disabled. Contact your Jale Facial and Skin Care admin.');
+      if (e instanceof ApiError && e.status === 403 && !signup) return setError('This account is disabled. Contact your DermaLens admin.');
       setError(typeof d === 'string' ? d : signup ? 'Check your email, and use a password of at least 10 characters.' : 'Wrong email or password.');
     } finally {
       setBusy(false);
@@ -99,7 +99,7 @@ export function AuthScreen({ navigation, route }: Props<'Auth'>) {
 const CONSENTS: { purpose: string; title: string; body: string }[] = [
   { purpose: 'image_storage', title: 'Keep my photos', body: 'Store photos for 12 months so you can compare progress. Off: photos are deleted within 24 hours.' },
   { purpose: 'share_with_clinic', title: 'Share summaries with Jale Facial and Skin Care', body: 'Let you send a pre-screening summary to Jale Facial and Skin Care staff before a visit.' },
-  { purpose: 'model_improvement', title: 'Help improve Jale Facial and Skin Care', body: 'Allow de-identified photos to be used to train future versions. You can withdraw any time.' },
+  { purpose: 'model_improvement', title: 'Help improve DermaLens', body: 'Allow de-identified photos to be used to train future versions. You can withdraw any time.' },
 ];
 
 export function ConsentScreen({ navigation, route }: Props<'Consent'>) {
@@ -117,7 +117,7 @@ export function ConsentScreen({ navigation, route }: Props<'Consent'>) {
     <Screen footer={<Button testID="consent-continue" title="Continue" onPress={() =>
       route.params.next === 'Profile' ? navigation.navigate('Profile') : navigation.goBack()} />}>
       <H1>Your privacy choices</H1>
-      <P muted>Using Jale Facial and Skin Care to get a result is required. Everything below is optional and off unless you turn it on.</P>
+      <P muted>Using DermaLens to get a result is required. Everything below is optional and off unless you turn it on.</P>
       {CONSENTS.map((c) => (
         <Card key={c.purpose}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>

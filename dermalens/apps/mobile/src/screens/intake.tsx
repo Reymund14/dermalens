@@ -123,7 +123,7 @@ export function Urgent({ navigation, route }: Props<'Urgent'>) {
         <Text style={{ color: t.fg, fontSize: 22, fontWeight: '700', marginBottom: 8 }}>Please seek medical care promptly</Text>
         <Text style={{ color: C.text, fontSize: 16, lineHeight: 23 }}>
           What you described needs a doctor today. Go to an emergency room or see a physician as soon as you can.
-          Jale Facial and Skin Care will not suggest a routine for this.
+          DermaLens will not suggest a routine for this.
         </Text>
       </View>
     </Screen>

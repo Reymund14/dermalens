@@ -74,7 +74,7 @@ export default function App() {
           <Stack.Screen name="DermCase" component={DermCase} />
           <Stack.Screen name="DermRules" component={DermRules} />
           <Stack.Screen name="DermStats" component={DermStats} />
-          <Stack.Screen name="AdminHome" component={AdminHome} options={{ title: 'Jale Facial and Skin Care admin' }} />
+          <Stack.Screen name="AdminHome" component={AdminHome} options={{ title: 'DermaLens admin' }} />
           <Stack.Screen name="AdminUsers" component={AdminUsers} />
           <Stack.Screen name="AdminCatalog" component={AdminCatalog} />
           <Stack.Screen name="AdminRules" component={AdminRules} />

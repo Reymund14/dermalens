@@ -109,7 +109,7 @@ async function downloadPdf(summaryId: string) {
     const blob = await (await fetch(url, { headers })).blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `jale-summary-${summaryId.slice(0, 8)}.pdf`;
+    a.download = `dermalens-summary-${summaryId.slice(0, 8)}.pdf`;
     a.click();
   } else {
     const file = await File.downloadFileAsync(url, new File(Paths.cache, `summary-${summaryId.slice(0, 8)}.pdf`), { headers, idempotent: true });

@@ -123,7 +123,7 @@ export function Boundary({ text }: { text?: string }) {
     <View style={s.boundary} accessibilityRole="text">
       <Text style={s.boundaryTitle}>What this is not</Text>
       <Text style={s.boundaryText}>
-        {text ?? 'Jale Facial and Skin Care gives general skincare information and a visual pre-screening. It does not diagnose, treat or rule out any disease. For a changing mole, a sore that does not heal, pain, bleeding, rapid spreading or fever, see a board-certified dermatologist.'}
+        {text ?? 'DermaLens gives general skincare information and a visual pre-screening. It does not diagnose, treat or rule out any disease. For a changing mole, a sore that does not heal, pain, bleeding, rapid spreading or fever, see a board-certified dermatologist.'}
       </Text>
     </View>
   );
